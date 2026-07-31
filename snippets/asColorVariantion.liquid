@@ -1,0 +1,295 @@
+<style>
+  .asColorMore {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 3px;
+    padding-bottom: 10px;
+    margin-bottom: 6px;
+  }
+  
+  .asColorClass {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 70px;
+    border: 1px solid #e5e5e5;
+    text-decoration: none;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    flex-shrink: 0; /* Ensures elements don't shrink */
+  }
+
+  /* Desktop layout: 4 ke baad hidden */
+  .asColorClass.as-hidden {
+    display: none !important;
+  }
+
+  .asColorClass svg, 
+  .asColorClass img {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 6px;
+    object-fit: contain;
+  }
+
+  .asColorText {
+    font-size: 9px;
+    color: #333333;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .asColorClass.active {
+    border: 2px solid #000000 !important;
+  }
+
+  /* Plus (+) Button Styling */
+  .asColorMoreBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    border: 2px solid #2222226b;
+    background-color: #ffffff;
+    cursor: pointer;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+
+  .asColorMoreBtn .plus-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background-color: #f5f5f7;
+    border-radius: 50%;
+    font-size: 20px;
+    color: #555555;
+    font-weight: 400;
+  }
+
+  /* ==========================================
+     MOBILE VIEW SLIDER STYLES (Max-width: 767px)
+     ========================================== */
+  @media screen and (max-width: 767px) {
+    .asColorMore {
+    display: flex !important;
+    flex-wrap: nowrap !important; /* Single line row */
+    overflow-x: auto !important;  /* Horizontal Scroll */
+    scroll-snap-type: x mandatory; /* Snap on swipe stop */
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch; /* IOS Momentum Scroll (Super Smooth) */
+    overscroll-behavior-x: contain;   /* Prevents page bounce horizontally */
+    
+    padding-left: 4px;
+    padding-right: 15px; /* Last item boundary spacing */
+    padding-bottom: 8px;
+    margin-top: 5px;
+    gap: 10px;
+  }
+
+  /* Smooth Scrolling Bar Hide (Clean Look) */
+  .asColorMore::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+  .asColorMore {
+    -ms-overflow-style: none !important; /* IE/Edge */
+    scrollbar-width: none !important;    /* Firefox */
+  }
+
+  /* Show all variants inside mobile slider */
+  .asColorClass.as-hidden {
+    display: flex !important;
+  }
+
+  /* Smooth Snap Box Size (4.5 Items visible) */
+  .asColorClass {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+    flex: 0 0 auto !important; /* Strict item sizing */
+    width: calc((100vw - 55px) / 4.5) !important; 
+    min-width: 65px;
+    max-width: 80px;
+    height: 65px;
+    
+    /* Hardware acceleration for smooth touch response */
+    will-change: transform;
+    transform: translateZ(0);
+  }
+
+
+
+  /* Plus (+) Button mobile me chupa denge */
+  .asColorMoreBtn {
+    display: none !important;
+  }
+}
+  }
+</style>
+
+{% if block.settings.prdctLst != blank %}
+  <div class="prcolor" style="margin-top: 20px; width: 100%;">
+    <label><span style="font-weight: 500;">Material:</span> {{ product.metafields.custom.metal_type }}</label>
+    <input
+      type="hidden"
+      id="MetalTypeProperty-{{ section.id }}"
+      name="properties[Metal Type]"
+      form="AddToCartForm-{{ section.id }}"
+      value="{{ product.metafields.custom.metal_type }}"
+    >
+    <div class="asColorMore">
+      {% for prd in block.settings.prdctLst %}
+        {%- assign value = prd.metafields.custom.metal_type -%}
+        {%- assign value_clean = value | downcase -%}
+        {%- assign valueMeta = value_clean | handleize -%}
+        {%- assign prDttl = product.handle | downcase -%}
+
+        {% assign as10kwhite = false %}
+        {% assign as14kwhite = false %}
+        {% assign as18kwhite = false %}
+        {% assign as10kYellow = false %}
+        {% assign as14kYellow = false %}
+        {% assign as18kYellow = false %}
+        {% assign as10kRose = false %}
+        {% assign as14kRose = false %}
+        {% assign as18kRose = false %}
+        {% assign asPlatinum = false %}
+
+        {% assign metal_label = value %} 
+
+        {% if value_clean contains '10k' and value_clean contains 'white' %}
+          {% assign as10kwhite = true %}
+          {% assign metal_label = "White Gold" %}
+        {% elsif value_clean contains '14k' and value_clean contains 'white' %}
+          {% assign as14kwhite = true %}
+          {% assign metal_label = "White Gold" %}
+        {% elsif value_clean contains '18k' and value_clean contains 'white' %}
+          {% assign as18kwhite = true %}
+          {% assign metal_label = "White Gold" %}
+        {% elsif value_clean contains '10k' and value_clean contains 'yellow' %}
+          {% assign as10kYellow = true %}
+          {% assign metal_label = "Yellow Gold" %}
+        {% elsif value_clean contains '14k' and value_clean contains 'yellow' %}
+          {% assign as14kYellow = true %}
+          {% assign metal_label = "Yellow Gold" %}
+        {% elsif value_clean contains '18k' and value_clean contains 'yellow' %}
+          {% assign as18kYellow = true %}
+          {% assign metal_label = "Yellow Gold" %}
+        {% elsif value_clean contains '10k' and value_clean contains 'rose' %}
+          {% assign as10kRose = true %}
+          {% assign metal_label = "Rose Gold" %}
+        {% elsif value_clean contains '14k' and value_clean contains 'rose' %}
+          {% assign as14kRose = true %}
+          {% assign metal_label = "Rose Gold" %}
+        {% elsif value_clean contains '18k' and value_clean contains 'rose' %}
+          {% assign as18kRose = true %}
+          {% assign metal_label = "Rose Gold" %}
+        {% elsif value_clean contains 'platinum' or value_clean contains 'pt' %}
+          {% assign asPlatinum = true %}
+          {% assign metal_label = "Platinum" %}
+        {% endif %}
+
+        <a
+          href="{{ prd.url }}"
+          target="_self"
+          class="asColorClass  {% if prDttl contains valueMeta %} active {% endif %}"
+        >
+          {% if as10kwhite %}
+            {% render '10kwhite', value: value %}
+          {% elsif as14kwhite %}
+            {% render '14kwhite', value: value %}
+          {% elsif as18kwhite %}
+            {% render '18kwhite', value: value %}
+          {% elsif as10kYellow %}
+            {% render '10kgold', value: value %}
+          {% elsif as14kYellow %}
+            {% render '14kyellow', value: value %}
+          {% elsif as18kYellow %}
+            {% render '18kyellow', value: value %}
+          {% elsif as10kRose %}
+            {% render '10krose', value: value %}
+          {% elsif as14kRose %}
+            {% render '14krose', value: value %}
+          {% elsif as18kRose %}
+            {% render '18krose', value: value %}
+          {% else %}
+            {{ value }}
+          {% endif %}
+          
+          <span class="asColorText">{{ metal_label }}</span>
+        </a>
+      {% endfor %}
+
+      {% comment %} {% if block.settings.prdctLst.size > 3 %}
+        <div class="asColorMoreBtn" id="showMoreMetalBtn">
+          <div class="plus-icon">+</div>
+        </div>
+      {% endif %} {% endcomment %}
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const propertyInput = document.getElementById("MetalTypeProperty-{{ section.id }}");
+      const addToCartForm = document.getElementById("AddToCartForm-{{ section.id }}");
+
+      if (propertyInput && addToCartForm && !addToCartForm.contains(propertyInput)) {
+        addToCartForm.appendChild(propertyInput);
+      }
+
+      const plusBtn = document.getElementById("showMoreMetalBtn");
+      if (plusBtn) {
+        plusBtn.addEventListener("click", function() {
+          const hiddenItems = document.querySelectorAll(".asColorClass.as-hidden");
+          hiddenItems.forEach(function(item) {
+            item.classList.remove("as-hidden");
+          });
+          plusBtn.style.display = "none";
+        });
+      }
+
+      // Mobile: Active variant slider mein visible rakhna
+      // Jab page load ho, active item ko slider mein scroll karke dikhao
+      function scrollActiveVariantIntoView() {
+        if (window.innerWidth > 767) return; // Only mobile
+
+        const slider = document.querySelector(".asColorMore");
+        const activeItem = slider ? slider.querySelector(".asColorClass.active") : null;
+
+        if (!slider || !activeItem) return;
+
+        // Active item ka left position slider ke andar calculate karo
+        const sliderRect = slider.getBoundingClientRect();
+        const itemRect = activeItem.getBoundingClientRect();
+
+        // Item slider ke visible area mein hai ya nahi check karo
+        const itemLeftRelative = activeItem.offsetLeft;
+        const itemWidth = activeItem.offsetWidth;
+        const sliderWidth = slider.offsetWidth;
+
+        // Active item ko center mein laane ki koshish karo
+        const targetScroll = itemLeftRelative - (sliderWidth / 2) + (itemWidth / 2);
+
+        slider.scrollTo({
+          left: Math.max(0, targetScroll),
+          behavior: "smooth"
+        });
+      }
+
+      // Page load hone ke baad scroll karo (slight delay for layout)
+      setTimeout(scrollActiveVariantIntoView, 100);
+
+      // Window resize par bhi recalculate karo
+      window.addEventListener("resize", scrollActiveVariantIntoView);
+    });
+  </script>
+{% endif %}

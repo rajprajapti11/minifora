@@ -1,0 +1,421 @@
+{{ 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css' | stylesheet_tag }}
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    }
+  }
+
+  /* Slider / Grid Custom Containers */
+  .jewelry-slider-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-color: {{ section.settings.bg_color }};
+  }
+
+  /* --- MOBILE & TABLET GRID LAYOUT (Up to 1023px) --- */
+  @media screen and (max-width: 1023px) {
+    .jewelrySwiper-{{ section.id }} {
+      padding: 0 0px; /* Side padding for mobile grid */
+    }
+    .jewelrySwiper-{{ section.id }} .swiper-wrapper {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important; /* Ek row me 2 items */
+      gap: 2px !important; /* Items ke bich ka space */
+      transform: none !important; /* Swiper transform reset */
+      width: 100% !important;
+    }
+    .jewelrySwiper-{{ section.id }} .swiper-slide {
+      width: 100% !important; /* Grid cell ki full width lega */
+      margin-right: 0 !important;
+    }
+    /* Mobile/Tablet par navigation buttons chhupane ke liye */
+    .jewelry-slider-container .swiper-button-next-custom,
+    .jewelry-slider-container .swiper-button-prev-custom {
+      display: none !important;
+    }
+  }
+
+  /* --- DESKTOP SLIDER LAYOUT (1024px and up) --- */
+  @media screen and (min-width: 1024px) {
+    .jewelrySwiper-{{ section.id }} .swiper-wrapper {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+    }
+    .jewelrySwiper-{{ section.id }} .swiper-slide {
+      flex-shrink: 0;
+      width: calc((100% - (6px * 4)) / 5); /* Desktop CSS Fallback matching JS slidesPerView: 5 */
+      box-sizing: border-box;
+    }
+  }
+
+  /* Slide Inner Styles */
+  .jewelry-slide {
+    position: relative;
+    height: 450px; /* Standard Height */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    overflow: hidden;
+  }
+
+  @media screen and (max-width: 749px) {
+    .jewelry-slide {
+      height: 280px; /* Grid ke hisab se mobile height thodi kam ki hai taaki aacha dikhe */
+    }
+    .jewelry-slide-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover !important;
+      z-index: 1;
+      transition: transform 0.5s ease;
+    }
+  }
+
+  .jewelry-slide-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    transition: transform 0.5s ease;
+  }
+
+  .jewelry-slide:hover .jewelry-slide-img {
+    transform: scale(1.05);
+  }
+
+  /* Overlay gradient to make text readable */
+  .jewelry-slide::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    /* background: linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0)); */
+    z-index: 2;
+  }
+
+  .jewelry-content {
+    position: relative;
+    z-index: 3;
+    color: {{ section.settings.text_color }};
+  }
+
+  .jewelry-title {
+    font-size: {{ section.settings.font_size_desktop }}px;
+    margin: 0 0 10px 0;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+
+  @media screen and (max-width: 749px) {
+    .jewelry-title {
+      font-size: {{ section.settings.font_size_mobile }}px;
+      margin: 0 0 6px 0;
+    }
+  }
+
+  .jewelry-btn {
+    display: inline-block;
+    background: transparent;
+    color: {{ section.settings.text_color }};
+    text-transform: uppercase;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-decoration: none;
+    border-bottom: 2px solid {{ section.settings.text_color }};
+    padding-bottom: 4px;
+    transition: opacity 0.3s ease;
+  }
+
+  @media screen and (max-width: 749px) {
+    .jewelry-btn {
+      font-size: 11px;
+      padding-bottom: 2px;
+    }
+  }
+
+  .jewelry-btn:hover {
+    opacity: 0.8;
+  }
+
+  /* Custom Navigation Buttons */
+  .swiper-button-next-custom,
+  .swiper-button-prev-custom {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    transition: background 0.3s ease, opacity 0.3s ease;
+  }
+
+  .swiper-button-next-custom:hover,
+  .swiper-button-prev-custom:hover {
+    background: rgba(255, 255, 255, 1);
+  }
+
+  .swiper-button-prev-custom { left: 15px; }
+  .swiper-button-next-custom { right: 15px; }
+
+  .swiper-button-next-custom svg,
+  .swiper-button-prev-custom svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+  .swiper-button-next-custom svg,
+  .swiper-button-prev-custom svg, .icon, [class^=icon-] {
+    fill: rgb(25 71 54 / 0%) !important;
+  }
+
+  /* Dynamic right arrow rotation */
+  .swiper-button-next-custom svg {
+    transform: rotate(180deg);
+  }
+
+  .swiper-button-disabled-custom {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+{%- endstyle -%}
+
+<div class="jewelry-slider-container section-{{ section.id }}-padding">
+  <div class="swiper jewelrySwiper-{{ section.id }}">
+    <div class="swiper-wrapper">
+      {%- for block in section.blocks -%}
+        <div class="swiper-slide jewelry-slide" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 1000 | image_tag: class: 'jewelry-slide-img', loading: 'eager' }}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'jewelry-slide-img' }}
+          {%- endif -%}
+          
+          <div class="jewelry-content">
+            <h3 class="jewelry-title">{{ block.settings.title }}</h3>
+            {%- if block.settings.button_label != blank -%}
+              <a href="{{ block.settings.button_link | default: '#' }}" class="jewelry-btn">
+                {{ block.settings.button_label }}
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <!-- Navigation buttons (Will be hidden on mobile/tablet via CSS) -->
+    {% comment %} <div class="swiper-button-prev-custom" aria-label="Previous Slide">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15.5 19L8.5 12L15.5 5" stroke="#130F26" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </div>
+    <div class="swiper-button-next-custom" aria-label="Next Slide">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15.5 19L8.5 12L15.5 5" stroke="#130F26" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </div> {% endcomment %}
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    let swiperInstance = null;
+
+    const initSwiperSection = () => {
+      if (typeof Swiper !== 'undefined') {
+        // Swiper ko sirf tabhi initialize karenge agar desktop screen (>= 1024px) ho
+        if (window.innerWidth >= 1024) {
+          if (!swiperInstance) {
+            swiperInstance = new Swiper('.jewelrySwiper-{{ section.id }}', {
+              slidesPerView: 5,
+              spaceBetween: 6,
+              grabCursor: true,
+              watchSlidesProgress: true,
+              navigation: {
+                nextEl: '.section-{{ section.id }}-padding .swiper-button-next-custom',
+                prevEl: '.section-{{ section.id }}-padding .swiper-button-prev-custom',
+                disabledClass: 'swiper-button-disabled-custom'
+              }
+            });
+          }
+        } else {
+          // Agar screen choti ho aur swiper running ho, toh destroy kar denge taaki grid smooth chale
+          if (swiperInstance) {
+            swiperInstance.destroy(true, true);
+            swiperInstance = null;
+          }
+        }
+      } else {
+        setTimeout(initSwiperSection, 50);
+      }
+    };
+
+    // Initial check
+    initSwiperSection();
+
+    // Window resize par check karega layout badalne ke liye
+    window.addEventListener('resize', initSwiperSection);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Jewelry Custom Slider",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Color Settings"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text & Button Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Typography (Font Size)"
+    },
+    {
+      "type": "range",
+      "id": "font_size_desktop",
+      "min": 16,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading Font Size (Desktop)",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading Font Size (Mobile)",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top (Desktop)",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom (Desktop)",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top (Mobile)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom (Mobile)",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Slide Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Slide Title",
+          "default": "New Arrivals"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Jewelry Custom Slider",
+      "blocks": [
+        { "type": "slide", "settings": { "title": "20% Off", "button_label": "Shop Earrings" } },
+        { "type": "slide", "settings": { "title": "New Arrivals", "button_label": "Shop Now" } },
+        { "type": "slide", "settings": { "title": "Best Seller", "button_label": "Shop Now" } },
+        { "type": "slide", "settings": { "title": "Jewellery hacks", "button_label": "View More" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

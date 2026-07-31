@@ -1,0 +1,41 @@
+<style>
+.asShipping{
+    padding: 2px;
+    width: 45px !important;
+}
+</style>
+
+<div class="asSvgSection">
+    {%- if block.settings.asTxtOne  != blank  and block.settings.svgIconOne != blank -%}
+    <div class="svgWithText">
+    <div class="asTitleSvgs">
+        <img src="{{ block.settings.svgIconOne | img_url: width: '' }}" class="img_size asShipping" alt="">
+    </div>
+    <p class="asTitleSvgs">{{ block.settings.asTxtOne }}</p>
+    </div>
+{%- endif -%}
+    {%- if block.settings.asTxtTwo  != blank  and block.settings.svgIconTwo != blank -%}
+        <div class="svgWithText">
+            <div class="asTitleSvgs">
+                <img src="{{ block.settings.svgIconTwo | img_url: width: '' }}" class="img_size" alt="">
+            </div>
+            <p class="asTitleSvgs">{{ block.settings.asTxtTwo }}</p>
+            </div>
+        {%- endif -%}
+        {%- if block.settings.asTxtThree  != blank  and block.settings.svgIconThree != blank -%}
+            <div class="svgWithText">
+            <div class="asTitleSvgs">
+                <img src="{{ block.settings.svgIconThree | img_url: width: '' }}" class="img_size" alt="">
+            </div>
+            <p class="asTitleSvgs">{{ block.settings.asTxtThree }}</p>
+            </div>
+        {%- endif -%}
+        {%- if block.settings.asTxtFour  != blank  and  block.settings.svgIconFour != blank -%}
+                <div class="svgWithText">
+                    <div class="asTitleSvgs">
+                        <img src="{{ block.settings.svgIconFour | img_url: width: '' }}" class="img_size" alt="">
+                    </div>
+                    <p class="asTitleSvgs">{{ block.settings.asTxtFour }}</p>
+                    </div>
+        {% endif %}
+    </div>

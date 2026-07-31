@@ -1,0 +1,25 @@
+<div>
+    {{ section.settings.liquid }}
+</div>
+
+{% schema %}
+  {
+    "name": "liquid",
+    "tag": "section",
+    "settings": [
+    {
+        "type": "liquid",
+        "id": "liquid",
+        "label": "Liquid",
+        "default": "<div class=\"container\">\n  <div class=\"row\">\n    <div class=\"col-12\">\n      <h2>Liquid Section</h2>\n      <p>This is a liquid section. You can add any liquid code here.</p>\n    </div>\n  </div>\n</div>"
+    }
+],
+    "presets": [
+      {
+        "name": "liquid",
+        "settings": {
+        }
+      }
+    ]
+  }
+{% endschema %}

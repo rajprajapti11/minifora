@@ -1,0 +1,401 @@
+{%- if section.settings.enable -%}
+<!-- Swiper Slider CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<style>
+  .section-productsviewed h3 {
+    font-weight: var(--g-h3-font-weight, 400);
+    font-size: var(--g-h3-font-size, 22px);
+    line-height: var(--g-h3-font-lineheight, 1.2);
+    letter-spacing: var(--g-h3-font-spacing, 1px);
+    text-transform: uppercase;
+    margin-bottom: 25px;
+  }
+  
+  /* Main Container Adjustment - Overflow visible to show cut slide */
+  .customstyle{{ section.id }} .swiper-container-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: visible !important;
+  }
+
+  .customstyle{{ section.id }} .swiper {
+    width: 100%;
+    height: 100%;
+    overflow: visible !important; /* Slide outer right border/half-card dikhane ke liye */
+  }
+  
+  /* Image_c0dc20.png ke according Exact Card & Border Styling */
+  .customstyle{{ section.id }} .productsviewed-grid__item {
+    display: flex;
+    align-items: stretch;
+    height: auto;
+    border: 1px solid #e3e3e3;
+    background: #ffffff;
+    box-sizing: border-box;
+    margin-right: 5px !important;
+  }
+  
+  .customstyle{{ section.id }} .productsviewed-grid__item > .product-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: stretch;
+    padding: 0;
+    margin: 0;
+  }
+  
+  /* Card Image Outer Box - Beige Light Grayish Background from screenshot */
+  .customstyle{{ section.id }} .product-card__image-wr {
+    overflow: hidden;
+    position: relative;
+    background-color: #f9f8f6; 
+    margin: 12px;
+  }
+  
+  .customstyle{{ section.id }} .product-card__image {
+    position: relative;
+    width: 100%;
+    padding-top: 100% !important;
+    min-height: 0 !important;
+    height: 0 !important;
+  }
+  
+  {% comment %} .customstyle{{ section.id }} .product-card__image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100% !important;
+    object-fit: contain !important;
+    padding: 15px;
+  } {% endcomment %}
+  
+  /* Product Info */
+  .customstyle{{ section.id }} .product-card__info {
+    flex: 1 1 auto;
+    padding: 12px 15px 18px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-align: left;
+    background: #ffffff;
+  }
+
+  .customstyle{{ section.id }} .product-card__name,
+  .customstyle{{ section.id }} .product-card__title {
+    color: var(--g-color-heading);
+    font-weight: var(--g-p-font-weight);
+    line-height: var(--g-p-font-lineheight)
+1.5
+;
+    font-size: var(--g-p-font-size);
+    font-family: var(--g-p-font_family);
+    letter-spacing: var(--g-p-font-spacing);
+    text-transform: var(--g-p-font-transform);
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  .customstyle{{ section.id }} .product-card__price {
+       font-weight: 500;
+    font-size: var(--g-font-size);
+    font-family: var(--g-font-2);
+    color: rgba(var(--color-body-text-rgb), .7);
+  }
+  
+  /* Right-side Arrow positioning as shown in image_c0dc20.png */
+  .customstyle{{ section.id }} .swiper-button-next,
+  .customstyle{{ section.id }} .swiper-button-prev {
+    color: #111111;
+    background: #ffffff;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    border: 1px solid #e3e3e3;
+    z-index: 20;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .customstyle{{ section.id }} .swiper-button-next::after,
+  .customstyle{{ section.id }} .swiper-button-prev::after {
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  /* Left arrow */
+  .customstyle{{ section.id }} .swiper-button-prev {
+    left: -15px;
+  }
+  
+  /* Right arrow inside the half card edge */
+  .customstyle{{ section.id }} .swiper-button-next {
+    right: 18%; 
+  }
+
+  @media(max-width:749px) {
+    .customstyle{{ section.id }} .swiper-button-next,
+    .customstyle{{ section.id }} .swiper-button-prev {
+      display: none;
+    }
+  }
+</style>
+
+{%- render 'style-section' -%}  
+
+<div class="customstyle{{ section.id }}" data-aos="{{ section.settings.animation }}" style="overflow: hidden;">
+  <recently-productsviewed section-id="{{ section.id }}" products-count="{{ section.settings.limit }}" class="d-block section-productsviewed" style="--g-view-limit:{{ section.settings.limit }}">
+    <div class="{{ section.settings.setwidth }}">
+      {%- render 'section-heading' -%}
+      
+      <div class="swiper-container-wrapper">
+        <div class="swiper mySwiper-{{ section.id }}">
+          <div class="swiper-wrapper">
+            {%- for product in predictive_search.resources.products -%}
+              <div class="swiper-slide productsviewed-grid__item" data-aos="{{ section.settings.animation }}" data-aos-delay="{{ forloop.index | times: 100 }}">
+                {%- render 'product-card', product: product -%}
+              </div> 
+            {% endfor %}
+          </div>
+        </div>
+{% comment %} 
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div> {% endcomment %}
+      </div>
+
+    </div>
+  </recently-productsviewed>
+</div>
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+  class RecentlyViewedProducts extends HTMLElement {
+    constructor() {
+        super();
+        this.intersectionObserver = new IntersectionObserver(this.handleIntersection.bind(this), { threshold: 0.5 });
+    }
+
+    connectedCallback() {
+        this.intersectionObserver.observe(this);
+    }
+
+    async handleIntersection(entries, observer) {
+        entries.forEach(async entry => {
+            if (entry.isIntersecting) {
+                observer.unobserve(entry.target);
+                const searchQuery = this.generateSearchQuery();
+                if (!searchQuery) return;
+
+                try {
+                    const response = await fetch(`${window.routes.stSearchUrl}?q=${searchQuery}&resources[limit]=10&resources[type]=product&section_id=${this.sectionId}`);
+                    const html = await response.text();
+                    const parsedHtml = document.createElement("div");
+                    parsedHtml.innerHTML = html;
+                    const recentlyViewedProductsElement = parsedHtml.querySelector("recently-productsviewed");
+                    
+                    if (recentlyViewedProductsElement && recentlyViewedProductsElement.hasChildNodes()) {
+                        this.innerHTML = recentlyViewedProductsElement.innerHTML;
+                        this.initSlider();
+                        
+                        if (typeof AOS !== 'undefined') {
+                          AOS.init();
+                        }
+                    }
+                    if (window.theme && theme.tooltip) {
+                      theme.tooltip.load();
+                    }
+                    if (typeof jdgm !== 'undefined'){
+                      jdgm.customizeBadges();
+                    }
+                } catch (error) {
+                    console.error("Error fetching recently viewed products:", error);
+                }
+            }
+        });
+    }
+
+    initSlider() {
+      const swiperSelector = `.mySwiper-${this.sectionId}`;
+      const wrapperSelector = `.customstyle${this.sectionId}`;
+      
+      if (document.querySelector(swiperSelector)) {
+        new Swiper(swiperSelector, {
+          slidesPerView: 2.1,
+          spaceBetween: 16,
+          navigation: {
+            nextEl: `${wrapperSelector} .swiper-button-next`,
+            prevEl: `${wrapperSelector} .swiper-button-prev`,
+          },
+          breakpoints: {
+            
+            480: {
+              slidesPerView: 2.1, /* 2 pure cards + 0.3 aadha card right corner me */
+              spaceBetween: 16
+            },
+            768: {
+              slidesPerView: 4.3, /* 4 pure cards + 0.3 aadha card right corner me */
+              spaceBetween: 20
+            },
+          }
+        });
+      }
+    }
+
+    generateSearchQuery() {
+        const recentlyViewedItems = JSON.parse(localStorage.getItem("recentlyviewed") || "[]");
+        if (this.hasAttribute("exclude-product-id") && recentlyViewedItems.includes(parseInt(this.getAttribute("exclude-product-id")))) {
+            recentlyViewedItems.splice(recentlyViewedItems.indexOf(parseInt(this.getAttribute("exclude-product-id"))), 1);
+        }
+        return recentlyViewedItems.slice(0, this.productsCount).map(productId => "id:" + productId).join(" OR ");
+    }
+
+    get sectionId() {
+        return this.getAttribute("section-id");
+    }
+
+    get productsCount() {
+        return this.getAttribute("products-count") || 10;
+    }
+} 
+
+window.customElements.define("recently-productsviewed", RecentlyViewedProducts);
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Recently Viewed",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "animation",
+      "options": [
+        { "value": "", "label": "None" },
+        { "value": "fade", "label": "Fade" },
+        { "value": "fade-up", "label": "Fade Up" },
+        { "value": "fade-down", "label": "Fade Down" },
+        { "value": "fade-left", "label": "Fade Left" },
+        { "value": "fade-right", "label": "Fade Right" },
+        { "value": "fade-up-right", "label": "Fade Up Right" },
+        { "value": "fade-up-left", "label": "Fade Up Left" },
+        { "value": "fade-down-right", "label": "Fade Down Right" },
+        { "value": "fade-down-left", "label": "Fade Down Left" },
+        { "value": "flip-up", "label": "Flip Up" },
+        { "value": "flip-down", "label": "Flip Down" },
+        { "value": "flip-left", "label": "Flip Left" },
+        { "value": "flip-right", "label": "Flip Right" },
+        { "value": "slide-up", "label": "Slide Up" },
+        { "value": "slide-down", "label": "Slide Down" },
+        { "value": "slide-left", "label": "Slide Left" },
+        { "value": "slide-right", "label": "Slide Right" },
+        { "value": "zoom-in", "label": "Zoom In" },
+        { "value": "zoom-in-up", "label": "Zoom In Up" },
+        { "value": "zoom-in-down", "label": "Zoom In Down" },
+        { "value": "zoom-in-left", "label": "Zoom In Left" },
+        { "value": "zoom-in-right", "label": "Zoom In Right" },
+        { "value": "zoom-out", "label": "Zoom Out" },
+        { "value": "zoom-out-up", "label": "Zoom Out Up" },
+        { "value": "zoom-out-down", "label": "Zoom Out Down" },
+        { "value": "zoom-out-left", "label": "Zoom Out Left" },
+        { "value": "zoom-out-right", "label": "Zoom Out Right" }
+      ],
+      "label": "Select Animation"
+    },
+    {
+      "type": "select",
+      "id": "setwidth",
+      "label": "Full Width",
+      "default": "container",
+      "options": [
+        { "value": "container", "label": "Box" },
+        { "value": "container-fluid", "label": "Container Fluid" },
+        { "value": "full", "label": "Full" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Text Heading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "RECENTLY VIEWED"
+    },
+    {
+      "type": "textarea",
+      "id": "des",
+      "label": "HTML / Description"
+    },
+    {
+      "type": "select",
+      "id": "align-heading",
+      "label": "Align Heading",
+      "default": "left",
+      "options": [
+        { "value": "center", "label": "Center" },
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Limit",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Section Padding "
+    },
+    {
+      "type": "text",
+      "id": "paddingsection",
+      "label": "Padding Section",
+      "default": "0px 0px 0px 0px",
+      "info": "Padding: Top Right Bottom Left"
+    },
+    {
+      "type": "text",
+      "id": "paddingmobile",
+      "label": "Padding Section Mobile",
+      "default": "40px 0px 40px 0px",
+      "info": "Padding: Top Right Bottom Left"
+    },
+    {
+      "type": "header",
+      "content": "Section Margin "
+    },
+    {
+      "type": "text",
+      "id": "marginsection",
+      "label": "Margin Section",
+      "default": "0px 0px 0px 0px",
+      "info": "Margin: Top Right Bottom Left"
+    },
+    {
+      "type": "text",
+      "id": "marginmobile",
+      "label": "Margin Mobile",
+      "default": "0px 0px 0px 0px",
+      "info": "Margin: Top Right Bottom Left"
+    }
+  ]
+}
+{% endschema %}

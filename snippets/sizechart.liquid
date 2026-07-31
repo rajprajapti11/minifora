@@ -1,0 +1,490 @@
+{%- assign current_type = product.type | downcase -%}
+{%- if current_type contains 'ring' or current_type contains 'bracelet' -%}
+
+<style>
+/* `image_2929a0.png` મુજબ મોર્ડન લેઆઉટ સ્ટાઇલ */
+.custom-size-selector-wrapper {
+  margin: 20px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.size-chart-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #e0e0e0;
+  padding: 14px 18px;
+  background: #fff;
+  transition: border-color 0.2s ease;
+}
+.size-chart-box:hover {
+  border-color: #a0a0a0;
+}
+.size-left-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.size-ruler-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+}
+.size-ruler-icon svg {
+  width: 20px;
+  height: 20px;
+  transform: rotate(-45deg); /* Ruler Angle */
+}
+.selected-size-inside-box {
+  font-size: 15px;
+  color: #111111;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+.size-chart-link-wrapper {
+  display: flex;
+  align-items: center;
+}
+.size-chart-link {
+  color: #004B93; /* બ્લુ કલર લિંક લુક */
+  text-decoration: underline;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 400;
+}
+.size-chart-link:hover {
+  color: #000;
+}
+
+/* પોપઅપ મોડલ CSS */
+.size-modal {
+  display: none; 
+  position: fixed; 
+  z-index: 999999; 
+  left: 0;
+  top: 0;
+  width: 100%; 
+  height: 100%; 
+  overflow: hidden; 
+  background-color: rgba(0,0,0,0.4); 
+  align-items: center;
+  justify-content: center;
+}
+.size-modal.is-open {
+  display: flex;
+}
+.size-modal-content {
+  background-color: #fff;
+  padding: 24px;
+  border: none;
+  width: 90%; 
+  max-width: 450px;
+  {% comment %} border-radius: 6px; {% endcomment %}
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+.size-modal-close {
+  color: #333;
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 24px;
+  font-weight: 300;
+  cursor: pointer;
+  line-height: 1;
+}
+.size-modal-content h3 {
+  margin: 0 0 18px 0;
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 12px;
+}
+.county_drop {
+  margin-bottom: 15px;
+}
+.county_drop select {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #cccccc;
+  {% comment %} border-radius: 4px; {% endcomment %}
+  background: #fafafa;
+  outline: none;
+  cursor: pointer;
+}
+.siz_chrt {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  margin: 15px 0;
+}
+.siz_chrt label {
+    display: inline-block;
+    margin-bottom: 0;
+}
+.size-grid-item {
+  position: relative;
+  cursor: pointer;
+}
+.size-grid-item input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  margin: 0;
+  z-index: 2;
+}
+.size-grid-item .icon_2 {
+  border: 1px solid #e0e0e0;
+  padding: 10px 2px;
+  text-align: center;
+  {% comment %} border-radius: 4px; {% endcomment %}
+  background-color: #fff;
+  transition: all 0.15s ease;
+  font-size: 13px;
+  color: #333;
+}
+.size-grid-item:hover .icon_2 {
+  border-color: #000;
+}
+.size-grid-item input[type="radio"]:checked + .icon_2,
+.size-grid-item .icon_2.active {
+  border-color: #000;
+  font-weight: bold;
+  background-color: #000;
+  color: #fff;
+}
+.unknown-btn {
+  grid-column: span 2;
+}
+.unknown-btn .icon_2 {
+  font-size: 11px;
+  font-weight: 600;
+}
+@media screen and (max-width: 480px) {
+  .siz_chrt {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+  }
+  .tab-popup-content p{
+    font-size: 14px;
+  }
+  .size-grid-item{
+  margin-bottom: 0px;
+  }
+}
+</style>
+
+<div class="custom-size-selector-wrapper" data-size-selected="false">
+  <!-- ઈમેજ ૧ જેવું કસ્ટમ રોડલ બોક્સ લેઆઉટ -->
+  <div class="size-chart-box" id="trigger-popup-box" style="cursor: pointer;">
+    <div class="size-left-side">
+      <!-- Ruler Icon SVG -->
+      <span class="size-ruler-icon">
+        <svg width="29" height="17" viewBox="0 0 29 17" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                    <rect width="29" height="17" fill="url(#pattern0_2016_32417)"></rect>
+                    <defs>
+                    <pattern id="pattern0_2016_32417" patternContentUnits="objectBoundingBox" width="1" height="1">
+                    <use xlink:href="#image0_2016_32417" transform="matrix(0.00195312 0 0 0.0033318 0 -0.352941)"></use>
+                    </pattern>
+                    <image id="image0_2016_32417" width="512" height="512" preserveAspectRatio="none" xlink:href="data:image/png;base64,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"></image>
+                    </defs>
+                  </svg>
+      </span>
+      <span class="selected-size-inside-box" id="inside-size-display">
+        {% if current_type contains 'bracelet' %}Bracelet Size{% else %}Size{% endif %}
+      </span>
+    </div>
+    
+    <div class="size-chart-link-wrapper">
+      <span class="size-chart-link">Size Guide</span>
+    </div>
+  </div>
+</div>
+
+<!-- પોપઅપ મોડલ -->
+<div id="size-chart-popup" class="size-modal">
+  <div class="size-modal-content">
+    <span class="size-modal-close">&times;</span>
+    <h3>
+      {% if current_type contains 'bracelet' %}Select Bracelet Size{% else %}Select Ring Size{% endif %}
+    </h3>
+    
+    <div class="tab-popup-content">
+      <p style="font-size: 13px; color: #555; margin-bottom: 10px;">{{ settings.upperText }}</p>
+      
+      {%- if current_type contains 'ring' -%}
+      <div>
+        {%- assign country_select = settings.country_select | split: ',' %}
+        <div class="county_drop">
+          <select name="country_select" id="cunt_slect">
+            {% for cs_country in country_select %}
+              {% assign clean_country = cs_country | strip %}
+              <option data-tarcs="tarSec{{ forloop.index }}" value="{{ clean_country }}">{{ clean_country }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <!-- US SIZES -->
+      <div class="sizeTable tarSec1">
+        {%- assign sizeVar_B = settings.sizeVar_B | split: ',' -%}
+        <div class="wrapper siz_chrt">
+          <label class="size-grid-item unknown-btn">
+            <input type="radio" name="popup_size_val" value="Don't Know" class="tone_tab1">
+            <div class="icon_2 fw_normal">DON'T KNOW</div>
+          </label>
+          {%- for sizelabel in sizeVar_B -%}
+            {% assign clean_label = sizelabel | strip %}
+            <label class="size-grid-item">
+              <input type="radio" name="popup_size_val" value="{{ clean_label }}" class="tone_tab1">
+              <div class="icon_2 fw_normal">{{ clean_label }}</div>
+            </label>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <!-- FRANCE SIZES -->
+      <div class="sizeTable tarSec2" style="display:none;">
+        {%- assign sizeVar_C = settings.sizeVar_C | split: ',' -%}
+        <div class="wrapper siz_chrt">
+          <label class="size-grid-item unknown-btn">
+            <input type="radio" name="popup_size_val" value="Don't Know" class="tone_tab1">
+            <div class="icon_2 fw_normal">DON'T KNOW</div>
+          </label>
+          {%- for sizelabel in sizeVar_C -%}
+            {% assign clean_label = sizelabel | strip %}
+            <label class="size-grid-item">
+              <input type="radio" name="popup_size_val" value="{{ clean_label }}" class="tone_tab1">
+              <div class="icon_2 fw_normal">{{ clean_label }}</div>
+            </label>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <!-- GERMANY SIZES -->
+      <div class="sizeTable tarSec3" style="display:none;">
+        {%- assign sizeVar_D = settings.sizeVar_D | split: ',' -%}
+        <div class="wrapper siz_chrt">
+          <label class="size-grid-item unknown-btn">
+            <input type="radio" name="popup_size_val" value="Don't Know" class="tone_tab1">
+            <div class="icon_2 fw_normal">DON'T KNOW</div>
+          </label>
+          {%- for sizelabel in sizeVar_D -%}
+            {% assign clean_label = sizelabel | strip %}
+            <label class="size-grid-item">
+              <input type="radio" name="popup_size_val" value="{{ clean_label }}" class="tone_tab1">
+              <div class="icon_2 fw_normal">{{ clean_label }}</div>
+            </label>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <!-- ITALY SIZES -->
+      <div class="sizeTable tarSec4" style="display:none;">
+        {%- assign sizeVar_E = settings.sizeVar_E | split: ',' -%}
+        <div class="wrapper siz_chrt">
+          <label class="size-grid-item unknown-btn">
+            <input type="radio" name="popup_size_val" value="Don't Know" class="tone_tab1">
+            <div class="icon_2 fw_normal">DON'T KNOW</div>
+          </label>
+          {%- for sizelabel in sizeVar_E -%}
+            {% assign clean_label = sizelabel | strip %}
+            <label class="size-grid-item">
+              <input type="radio" name="popup_size_val" value="{{ clean_label }}" class="tone_tab1">
+              <div class="icon_2 fw_normal">{{ clean_label }}</div>
+            </label>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <!-- UK SIZES -->
+      <div class="sizeTable tarSec5" style="display:none;">
+        {%- assign sizeVar_F = settings.sizeVar_F | split: ',' -%}
+        <div class="wrapper siz_chrt">
+          <label class="size-grid-item unknown-btn">
+            <input type="radio" name="popup_size_val" value="Don't Know" class="tone_tab1">
+            <div class="icon_2 fw_normal">DON'T KNOW</div>
+          </label>
+          {%- for sizelabel in sizeVar_F -%}
+            {% assign clean_label = sizelabel | strip %}
+            <label class="size-grid-item">
+              <input type="radio" name="popup_size_val" value="{{ clean_label }}" class="tone_tab1">
+              <div class="icon_2 fw_normal">{{ clean_label }}</div>
+            </label>
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- endif -%}
+
+      <!-- BRACELET SIZES -->
+      {%- if current_type contains 'bracelet' -%}
+      <div class="sizeTable braceletSec">
+        {%- assign braceletSize = settings.braceletSize | split: ',' -%}
+        <div class="wrapper siz_chrt">
+          {%- for sizelabel in braceletSize -%}
+            {% assign clean_label = sizelabel | strip %}
+            <label class="size-grid-item">
+              <input type="radio" name="popup_size_val" value="{{ clean_label }}" class="tone_tab1">
+              <div class="icon_2 fw_normal">{{ clean_label }}</div>
+            </label>
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- endif -%}
+
+      <p style="font-size: 13px; color: #555; margin-top: 10px;">{{ settings.lowerText }}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const modal = document.getElementById("size-chart-popup");
+  const triggerBox = document.getElementById("trigger-popup-box");
+  const closeBtn = document.querySelector(".size-modal-close");
+  const countrySelect = document.getElementById('cunt_slect');
+  const insideSizeDisplay = document.getElementById('inside-size-display');
+  const wrapper = document.querySelector('.custom-size-selector-wrapper');
+
+  // ૧. કન્ટ્રી ફિલ્ટર ટૉગલ લોજિક
+  if (countrySelect) {
+    countrySelect.addEventListener('change', function() {
+      document.querySelectorAll('.size-modal-content .sizeTable').forEach(table => {
+        table.style.display = 'none';
+      });
+      const selectedOption = this.options[this.selectedIndex];
+      const targetClass = selectedOption.getAttribute('data-tarcs');
+      const targetTable = document.querySelector('.' + targetClass);
+      if (targetTable) {
+        targetTable.style.display = 'block';
+      }
+    });
+  }
+
+  // ૨. સાઇઝ વેલ્યુ પ્રોપર્ટીને કાર્ટ પેજ અને કાર્ટ ડ્રોવરમાં મોકલવા માટે ડાયનેમિક લાઇન આઇટમ પ્રોપર્ટી બિલ્ડર
+  function injectSizeLineItemProperty(sizeVal) {
+    const productForms = document.querySelectorAll('form[action*="/cart/add"]');
+    productForms.forEach(form => {
+      // જો પ્રોપર્ટી પહેલાથી બનેલી હોય તો તેને અપડેટ કરો, નહિતર નવી બનાવો
+      let propInput = form.querySelector('input[name="properties[Selected Size]"]');
+      if (!propInput) {
+        propInput = document.createElement('input');
+        propInput.setAttribute('type', 'hidden');
+        propInput.setAttribute('name', 'properties[Selected Size]');
+        form.appendChild(propInput);
+      }
+      propInput.value = sizeVal;
+    });
+
+    // સાઇઝ ચેન્જ વેરિઅન્ટ સાથે પણ મેચ કરવાનો ટ્રાય કરશે
+    const nativeSelectors = [
+      document.querySelector('select[name="options[Size]"]'),
+      document.querySelector('select[name="options[RING SIZE]"]'),
+      document.querySelector('select[name="options[Ring Size]"]'),
+      document.querySelector('select[name="options[Bracelet Size]"]'),
+      document.querySelector('.product-form__input select')
+    ];
+
+    nativeSelectors.forEach(select => {
+      if (select) {
+        // ડ્રોપડાઉનમાંથી સાચી વેલ્યુ શોધીને સિલેક્ટ કરશે
+        for (let i = 0; i < select.options.length; i++) {
+          if (select.options[i].value.trim().toLowerCase() === sizeVal.trim().toLowerCase()) {
+            select.selectedIndex = i;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            break;
+          }
+        }
+      }
+    });
+  }
+
+  // ૩. સાઇઝ ફાઇનલ સિલેક્શન હેન્ડલર
+  function handleSizeSelection(sizeVal) {
+    if(insideSizeDisplay) {
+      insideSizeDisplay.textContent = "Size: " + sizeVal;
+      insideSizeDisplay.style.fontWeight = "bold";
+    }
+    if(wrapper) {
+      wrapper.setAttribute('data-size-selected', 'true');
+    }
+
+    // કાર્ટ ફોર્મ્સની અંદર સાઇઝ ઇન્જેક્ટ કરો (આનાથી કાર્ટ અને ચેકઆઉટ બંનેમાં ડેટા જશે)
+    injectSizeLineItemProperty(sizeVal);
+  }
+
+  // ૪. પોપઅપ ની અંદરથી વેલ્યુ પર ક્લિક પ્રોસેસ
+  document.querySelectorAll('input[name="popup_size_val"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+      if (this.checked) {
+        const selectedSize = this.value;
+
+        document.querySelectorAll('.size-modal-content .icon_2').forEach(el => el.classList.remove('active'));
+        this.nextElementSibling.classList.add('active');
+
+        handleSizeSelection(selectedSize);
+
+        // પોપઅપ ઇન્સ્ટન્ટ ક્લોઝ
+        setTimeout(() => {
+          modal.classList.remove('is-open');
+        }, 150);
+      }
+    });
+  });
+
+  // ૫. જો સાઇઝ વગર Add to cart કરે તો રોકવા માટેનું ફ્રન્ટ-એન્ડ સેફ્ટી લોજિક
+  const mainForm = document.querySelector('form[action*="/cart/add"]');
+  if (mainForm) {
+    mainForm.addEventListener('submit', function(e) {
+      const isSelected = wrapper.getAttribute('data-size-selected');
+      if (isSelected === 'false') {
+        e.preventDefault();
+        e.stopPropagation();
+        modal.classList.add('is-open');
+        return false;
+      }
+    }, true);
+
+    const subButtons = mainForm.querySelectorAll('[type="submit"], .product-form__submit, .shopify-payment-button button');
+    subButtons.forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const isSelected = wrapper.getAttribute('data-size-selected');
+        if (isSelected === 'false') {
+          e.preventDefault();
+          modal.classList.add('is-open');
+        }
+      }, true);
+    });
+  }
+
+  // ૬. બોક્સ પર ક્લિક કરતાં જ પોપઅપ ઓપન થશે
+  if (triggerBox) {
+    triggerBox.addEventListener('click', function(e) {
+      e.preventDefault();
+      modal.classList.add('is-open');
+    });
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      modal.classList.remove('is-open');
+    });
+  }
+
+  window.addEventListener('click', function(event) {
+    if (event.target == modal) {
+      modal.classList.remove('is-open');
+    }
+  });
+});
+</script>
+
+{%- endif -%}

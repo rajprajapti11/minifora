@@ -1,0 +1,675 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product-template-1",
+      "blocks": {
+        "10baeeb8-3d3b-4115-8375-8a90ab8f58e9": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "subtitle"
+          }
+        },
+        "989bce2f-7961-4267-8e6c-40ff4bb0ed64": {
+          "type": "title",
+          "settings": {
+            "e_label": true
+          }
+        },
+        "judge_me_reviews_preview_badge_gUiynq": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "disabled": true,
+          "settings": {}
+        },
+        "31b79d7e-a35a-4a94-8cb5-8e518bf8fef6": {
+          "type": "review",
+          "disabled": true,
+          "settings": {}
+        },
+        "c5c11045-e3b5-47e4-80d1-25e86ec844cc": {
+          "type": "price",
+          "settings": {}
+        },
+        "1affb493-1e14-4893-9876-be8d348ee475": {
+          "type": "shortdesc",
+          "disabled": true,
+          "settings": {}
+        },
+        "9cd2d8a0-a8b4-46d7-b3a7-b1609af99285": {
+          "type": "fakeviewer",
+          "disabled": true,
+          "settings": {
+            "fake_view_min": 12,
+            "fake_view_max": 30,
+            "fake_view_duration": 3,
+            "fake_view_text_prefix": "👀",
+            "fake_view_text_suffix": "customers are viewing this product"
+          }
+        },
+        "2cf20ef7-ba29-4dd5-8c98-df0b96ba3c5b": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "🔥  30 sold in last 18 hours",
+            "text_style": "body"
+          }
+        },
+        "ff32ea77-bcea-43d3-8e38-55894c9d938a": {
+          "type": "separator",
+          "settings": {}
+        },
+        "metal_type_meta_X3Qhah": {
+          "type": "metalTypeMeta",
+          "settings": {
+            "prdctLst": "{{ product.metafields.custom.product_metal_type.value }}"
+          }
+        },
+        "size_chart_n9CdCe": {
+          "type": "size_chart",
+          "settings": {}
+        },
+        "8288910a-1ad6-47df-b127-118bc1d2ce24": {
+          "type": "buttons",
+          "settings": {
+            "enable_local_pickup": true,
+            "enable_hurrify": false,
+            "enable_payment_button": false,
+            "waitlist": true,
+            "enable_question": true,
+            "enable_sibling": true,
+            "product_selector": "radio",
+            "sw_color_product": true,
+            "type_color": "square-text",
+            "size_color": "small-38"
+          }
+        },
+        "ab3c624e-4b26-4bb4-b6bc-f283badc9347": {
+          "type": "separator",
+          "disabled": true,
+          "settings": {}
+        },
+        "bf089f50-667c-4417-a84a-9478625741a1": {
+          "type": "list-info",
+          "settings": {
+            "block_style": "hoz",
+            "product_vendor_enable": false,
+            "product_type_enable": false,
+            "variant_sku_enable": false,
+            "variant_available_enable": false
+          }
+        },
+        "be13b3d2-2e01-4728-a83f-6488d1b7d4fa": {
+          "type": "block_banner",
+          "disabled": true,
+          "settings": {
+            "banner_text": "Rewards",
+            "banner_des": "Join to earn 84 points from this item",
+            "banner_icon_svg": "<svg width=\"24\" height=\"25\" viewbox=\"0 0 24 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n            <path d=\"M9 15.1833C12.5899 15.1833 15.5 13.8737 15.5 12.2583C15.5 10.6429 12.5899 9.33331 9 9.33331C5.41015 9.33331 2.5 10.6429 2.5 12.2583C2.5 13.8737 5.41015 15.1833 9 15.1833Z\" stroke=\"black\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n            <path d=\"M2.5 12.2583V15.5083C2.5 17.1252 5.40875 18.4333 9 18.4333C12.5912 18.4333 15.5 17.1252 15.5 15.5083V12.2583\" stroke=\"black\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n            <path d=\"M15.5 13.2902C18.4656 13.5664 20.7 14.7446 20.7 16.1583C20.7 17.7752 17.7912 19.0833 14.2 19.0833C12.6075 19.0833 11.145 18.8233 10.0156 18.4008\" stroke=\"black\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n            <path d=\"M7.70001 18.3764V19.4083C7.70001 21.0252 10.6088 22.3333 14.2 22.3333C17.7913 22.3333 20.7 21.0252 20.7 19.4083V16.1583\" stroke=\"black\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n            <path d=\"M21.5 6.30218C20.9687 6.28662 20.4451 6.38001 19.9524 6.57456C19.4596 6.76911 19.013 7.06483 18.6357 7.44615C18.2584 7.81969 17.9658 8.27106 17.7656 8.76911C17.5654 9.26716 17.4731 9.79635 17.4807 10.3333C17.4884 9.80413 17.3961 9.27495 17.2036 8.77689C17.0111 8.28662 16.7108 7.83526 16.3412 7.46172C15.9716 7.08818 15.525 6.79246 15.0399 6.59012C14.5549 6.39557 14.0313 6.2944 13.5 6.30997C14.0236 6.31775 14.5395 6.22436 15.0245 6.02981C15.5096 5.83526 15.9485 5.53954 16.3258 5.17378C16.6954 4.80024 16.988 4.35666 17.1882 3.87417C17.3884 3.3839 17.4884 2.8625 17.4807 2.33331C17.4807 2.8625 17.5731 3.39168 17.781 3.88195C17.9812 4.37222 18.2815 4.8158 18.6511 5.18934C19.0284 5.56288 19.475 5.85082 19.9601 6.04538C20.4528 6.23993 20.9687 6.33331 21.5 6.30997V6.30218Z\" stroke=\"#1D1D1B\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n        </svg>",
+            "banner_txt_color": "#202025",
+            "banner_bg_color": "linear-gradient(180deg, rgba(238, 247, 241, 1), rgba(238, 247, 241, 1) 100%)",
+            "banner_radius": 8
+          }
+        },
+        "842b653e-7ccb-4f45-ad7c-8619b58f56ee": {
+          "type": "separator",
+          "disabled": true,
+          "settings": {}
+        },
+        "73a647c7-afc5-4d87-aaea-1438dd5ecb92": {
+          "type": "icon_with_text",
+          "disabled": true,
+          "settings": {
+            "block_style": "ver",
+            "icon_1": "truck",
+            "icon_text_1": "Free shipping",
+            "icon_2": "lock",
+            "icon_text_2": "Secure payment",
+            "icon_3": "shield",
+            "icon_text_3": "2 Year Warranty",
+            "icon_4": "none",
+            "icon_text_4": ""
+          }
+        },
+        "1431e891-e819-4fa1-8416-0cb3956f0e39": {
+          "type": "description",
+          "settings": {
+            "enable_tab": true,
+            "title_tab": "Description"
+          }
+        },
+        "0a71f30d-dba2-4bca-a64d-c3cc2ed17e7d": {
+          "type": "tabcustom",
+          "settings": {
+            "title_tab": "Product Details",
+            "icon": "none",
+            "answer_content": "",
+            "page": "",
+            "html-data": "<style>\n  .asVDCommon {\n    gap: 10px; /* Blocks ke beech me 10px ki spacing */\n    display: none;\n    flex-direction: column; /* Isse right side wala content auto-rotate hoke left ke niche aa jayega */\n    padding-top: 0px;\n  }\n  .asVDCommon.active {\n    display: flex;\n    gap: 0;\n  }\n  .p-10 {\n    padding: 7px;\n  }\n  .w-100 {\n    width: 100%; /* Purani w-50 ko hata kar w-100 use kiya taaki full width me aaye */\n  }\n  .w-30 {\n    width: 30%;\n  }\n  .w-70 {\n    width: 70%;\n  }\n  .asBothVarDec {\n    border: 1px solid #f6f6f6;\n  }\n  .asVarTtl {\n    background-color: #f6f6f6; \n    font-weight: 600;\n  }\n  .asvarCon > div {\n    border-bottom: 1px solid #f6f6f6;\n  }\n  .asvarCon > div:last-child {\n    border-bottom: 0px;\n  }\n  \n  @media screen and (max-width: 767px){\n    .asVDCommon {\n      flex-wrap: wrap;\n    }\n    .asVDCommon > div {\n      width: 100%;\n    }\n  }\n  .fw-600 {\n    font-weight: 600;\n  }\n</style>\n\n<div class=\"container-1770\">\n{%- for variant in product.variants -%}\n  {%- assign variantField1 = variant.metafields.custom.variant_description1.value.field_1 | remove: '\"\"' | split: ':' -%}\n  {%- assign variantField2 = variant.metafields.custom.variant_description1.value.filed_2 | remove: '\"\"' | split: ':' -%}{%- comment -%}Note: Keeping 'filed_2' as per your original metafield key{%- endcomment -%}\n  {%- assign variantField3 = variant.metafields.custom.variant_description1.value.field_3 | remove: '\"\"' | split: ':' -%}\n  {%- assign variantField4 = variant.metafields.custom.variant_description1.value.field_4 | remove: '\"\"' | split: ':' -%}\n  {%- assign variantField5 = variant.metafields.custom.variant_description1.value.field_5 | remove: '\"\"' | split: ':' -%}\n  {%- assign variantField17 = variant.metafields.custom.variant_description1.value.field_17 | remove: '\"\"' | split: ':' -%}\n  \n  {%- assign variantField6 = variant.metafields.custom.variant_description1.value.field_6 | remove: '\"\"' | split: ':' -%}\n  {%- assign variantField7 = variant.metafields.custom.variant_description1.value.field_7 | remove: '\"\"' | split: ':' -%}\n  {%- assign variantField8 = variant.metafields.custom.variant_description1.value.field_8 | remove: '\"\"' | split: ':' -%}\n  {%- assign variantField9 = variant.metafields.custom.variant_description1.value.field_9 | remove: '\"\"' | split: ':' -%}\n  {%- assign variantField10 = variant.metafields.custom.variant_description1.value.field_10 | remove: '\"\"' | split: ':' -%}\n  {%- assign variantField11 = variant.metafields.custom.variant_description1.value.field_11 | remove: '\"\"' | split: ':' -%}\n\n<div class=\"asVDCommon varcls_{{variant.id}} {% if forloop.first %} active{% endif %}\" value=\"{{ variant.id }}\" data-varcls=\"varcls_{{variant.id}}\"> \n\n  {% if variant.metafields.custom.variant_description_extra.value.title_3 != blank %}\n    {%- assign variantFieldEx12 = variant.metafields.custom.variant_description_extra.value.field_12 | remove: '\"\"' | split: ':' -%}\n    {%- assign variantFieldEx13 = variant.metafields.custom.variant_description_extra.value.field_13 | remove: '\"\"' | split: ':' -%}\n    {%- assign variantFieldEx14 = variant.metafields.custom.variant_description_extra.value.field_14 | remove: '\"\"' | split: ':' -%}\n    {%- assign variantFieldEx15 = variant.metafields.custom.variant_description_extra.value.field_15 | remove: '\"\"' | split: ':' -%}\n    {%- assign variantFieldEx16 = variant.metafields.custom.variant_description_extra.value.field_16 | remove: '\"\"' | split: ':' -%}\n    {%- assign variantFieldEx17 = variant.metafields.custom.variant_description_extra.value.extra_6 | remove: '\"\"' | split: ':' -%}\n    \n    <div class=\"asDivRight w-100\">\n      <div class=\"p-10 asVarTtl\">\n        {{ variant.metafields.custom.variant_description_extra.value.title_3 | upcase }}\n      </div>\n      <div class=\"d-flex asBothVarDec\">\n        <div class=\"w-70 asvarCon\">\n          {% if variantFieldEx12[0] != blank %} <div class=\"asGridOdd fw-600 p-10\">{{ variantFieldEx12[0] }}</div> {% endif %}\n          {% if variantFieldEx13[0] != blank %} <div class=\"asGridEven fw-600 p-10\">{{ variantFieldEx13[0] }}</div>{% endif %} \n          {% if variantFieldEx14[0] != blank %} <div class=\"asGridOdd fw-600 p-10\">{{ variantFieldEx14[0] }}</div> {% endif %}\n          {% if variantFieldEx15[0] != blank %} <div class=\"asGridEven fw-600 p-10\">{{ variantFieldEx15[0] }}</div>{% endif %} \n          {% if variantFieldEx16[0] != blank %} <div class=\"asGridOdd fw-600 p-10\">{{ variantFieldEx16[0] }}</div>{% endif %}\n          {% if variantFieldEx17[0] != blank %} <div class=\"asGridOdd fw-600 p-10\">{{ variantFieldEx17[0] }}</div>{% endif %}\n        </div>\n        <div class=\"w-30 asvarCon\">\n          {% if variantFieldEx12[1] != blank %} <div class=\"asGridOdd p-10\">{{ variantFieldEx12[1] }}</div>  {% endif %}\n          {% if variantFieldEx13[1] != blank %} <div class=\"asGridEven p-10\">{{ variantFieldEx13[1] }}</div> {% endif %} \n          {% if variantFieldEx14[1] != blank %} <div class=\"asGridOdd p-10\">{{ variantFieldEx14[1] }}</div>  {% endif %}\n          {% if variantFieldEx15[1] != blank %} <div class=\"asGridEven p-10\">{{ variantFieldEx15[1] }}</div> {% endif %} \n          {% if variantFieldEx16[1] != blank %} <div class=\"asGridOdd p-10\">{{ variantFieldEx16[1] }}</div> {% endif %}\n          {% if variantFieldEx17[1] != blank %} <div class=\"asGridOdd p-10\">{{ variantFieldEx17[1] }}</div>{% endif %}\n        </div>\n      </div>\n    </div>  \n  {% endif %}\n\n  {%- if variant.metafields.custom.variant_description1.value.title_left != blank -%}\n    <div class=\"asDivLeft w-100\">\n      <div class=\"p-10 asVarTtl\">\n        {{ variant.metafields.custom.variant_description1.value.title_left | upcase }}\n      </div>\n      <div class=\"d-flex asBothVarDec\">\n        <div class=\"w-70 asvarCon\">\n          {% if variantField1[0] != blank %}   <div class=\"asGridOdd fw-600 p-10\">{{ variantField1[0] }}</div> {% endif %}\n          {% if variantField2[0] != blank %}   <div class=\"asGridEven fw-600 p-10\">{{ variantField2[0] }}</div> {% endif %}\n          {% if variantField3[0] != blank %}   <div class=\"asGridOdd fw-600 p-10\">{{ variantField3[0] }}</div> {% endif %}\n          {% if variantField4[0] != blank %}   <div class=\"asGridEven fw-600 p-10\">{{ variantField4[0] }}</div> {% endif %}\n          {% if variantField5[0] != blank %}   <div class=\"asGridOdd fw-600 p-10\">{{ variantField5[0] }}</div>{% endif %}\n          {% if variantField17[0] != blank %}   <div class=\"asGridOdd fw-600 p-10\">{{ variantField17[0] }}</div>{% endif %}\n        </div>\n        <div class=\"w-30 asvarCon\">\n          {% if variantField1[1] != blank %}  <div class=\"asGridOdd p-10\">{{ variantField1[1] }}</div>  {% endif %}\n          {% if variantField2[1] != blank %}  <div class=\"asGridEven p-10\">{{ variantField2[1] }}</div> {% endif %}\n          {% if variantField3[1] != blank %}  <div class=\"asGridOdd p-10\">{{ variantField3[1] }}</div> {% endif %}\n          {% if variantField4[1] != blank %}  <div class=\"asGridEven p-10\">{{ variantField4[1] }}</div> {% endif %}\n          {% if variantField5[1] != blank %}  <div class=\"asGridOdd p-10\">{{ variantField5[1] }}</div>{% endif %}\n          {% if variantField17[1] != blank %}   <div class=\"asGridOdd p-10\">{{ variantField17[1] }}</div>{% endif %}\n        </div>\n      </div>\n    </div>\n  {% endif %}\n\n  {%- if variant.metafields.custom.variant_description1.value.title_right != blank -%}\n    <div class=\"asDivRight w-100\">\n      <div class=\"p-10 asVarTtl\">\n        {{ variant.metafields.custom.variant_description1.value.title_right | upcase }}\n      </div>\n      <div class=\"d-flex asBothVarDec\">\n        <div class=\"w-70 asvarCon\">\n          {% if variantField6[0] != blank %}  <div class=\"asGridOdd fw-600 p-10\">{{ variantField6[0] }}</div> {% endif %}\n          {% if variantField7[0] != blank %}  <div class=\"asGridEven fw-600 p-10\">{{ variantField7[0] }}</div>{% endif %} \n          {% if variantField8[0] != blank %}  <div class=\"asGridOdd fw-600 p-10\">{{ variantField8[0] }}</div> {% endif %}\n          {% if variantField9[0] != blank %}  <div class=\"asGridEven fw-600 p-10\">{{ variantField9[0] }}</div>{% endif %} \n          {% if variantField10[0] != blank %}  <div class=\"asGridOdd fw-600 p-10\">{{ variantField10[0] }}</div>{% endif %}\n          {% if variantField11[0] != blank %}  <div class=\"asGridOdd fw-600 p-10\">{{ variantField11[0] }}</div>{% endif %}\n        </div>\n        <div class=\"w-30 asvarCon\">\n          {% if variantField6[1] != blank %} <div class=\"asGridOdd p-10\">{{ variantField6[1] }}</div>  {% endif %}\n          {% if variantField7[1] != blank %} <div class=\"asGridEven p-10\">{{ variantField7[1] }}</div> {% endif %} \n          {% if variantField8[1] != blank %} <div class=\"asGridOdd p-10\">{{ variantField8[1] }}</div>  {% endif %}\n          {% if variantField9[1] != blank %} <div class=\"asGridEven p-10\">{{ variantField9[1] }}</div> {% endif %} \n          {% if variantField10[1] != blank %} <div class=\"asGridOdd p-10\">{{ variantField10[1] }}</div> {% endif %}\n          {% if variantField11[1] != blank %}  <div class=\"asGridOdd p-10\">{{ variantField11[1] }}</div>{% endif %}\n        </div>\n      </div>\n    </div>  \n  {% endif %}\n\n</div>\n{% endfor %}\n</div>\n\n<script>\n  document.addEventListener('DOMContentLoaded', function () {\n    \n    function updateVariantDetails(variantId) {\n      if (!variantId) return;\n      \n      // Sabhi variant blocks se active class remove karo\n      document.querySelectorAll('.asVDCommon').forEach(function (el) {\n        el.classList.remove('active');\n      });\n\n      // Target variant block ko active karo\n      const activeBlock = document.querySelector('.varcls_' + variantId);\n      if (activeBlock) {\n        activeBlock.classList.add('active');\n      }\n    }\n\n    // 1. Inputs, selects ya custom class variant click par event trace karein\n    const variantInputs = document.querySelectorAll('input[name=\"id\"], select[name=\"id\"], .variant-option');\n    variantInputs.forEach(function (input) {\n      input.addEventListener('change', function (e) {\n        updateVariantDetails(e.target.value);\n      });\n    });\n\n    // 2. Modern Themes (Dawn aur custom AJAX selectors) ke event trigger hone par trace karein\n    document.addEventListener('variant:change', function(e) {\n      if (e.detail && e.detail.variant) {\n        updateVariantDetails(e.detail.variant.id);\n      }\n    });\n\n    // 3. Super-Safe: Shopify URL dynamically change hone par variant change detect karein\n    let lastUrl = location.href;\n    new MutationObserver(() => {\n      const url = location.href;\n      if (url !== lastUrl) {\n        lastUrl = url;\n        const urlParams = new URLSearchParams(window.location.search);\n        const variantId = urlParams.get('variant');\n        if (variantId) {\n          updateVariantDetails(variantId);\n        }\n      }\n    }).observe(document, { subtree: true, childList: true });\n\n    // Initial load: Page refresh/load hone par default variant show karne ke liye\n    const urlParams = new URLSearchParams(window.location.search);\n    const initialVariantId = urlParams.get('variant') || document.querySelector('[name=\"id\"]')?.value;\n    if (initialVariantId) {\n      updateVariantDetails(initialVariantId);\n    }\n  });\n</script>"
+          }
+        },
+        "tabcustom_YDCjkQ": {
+          "type": "tabcustom",
+          "disabled": true,
+          "settings": {
+            "title_tab": "Size Guide",
+            "icon": "none",
+            "answer_content": "<ol><li>Find a tool to use (string, dental floss, headphone cord, measuring tape if you have it).</li><li>Find the length by wrapping it around your neck and marking it (for pendants, imagine the jewelry lower, for suspended, it should be in line).</li><li>Check the length against a ruler or lay it out flat and measure with a phone app.</li></ol>",
+            "page": "",
+            "html-data": ""
+          }
+        },
+        "2830007b-b9f5-4f33-86cf-680e0a91ca8d": {
+          "type": "tabcustom",
+          "settings": {
+            "title_tab": "Shipping information",
+            "icon": "none",
+            "answer_content": "<ul><li><strong>Dispatch Time:</strong> Orders are dispatched within <strong>7–10 business days</strong>, depending on the level of customization.</li><li><strong>Delivery Time:</strong> Once dispatched, orders are delivered within <strong>10–15 business days</strong>. Delivery times may vary based on your location and unforeseen circumstances such as weather conditions, customs clearance, or courier delays.</li></ul>",
+            "page": "",
+            "html-data": ""
+          }
+        },
+        "83a6f5b6-88e4-4eb3-9899-a085ea9c58bd": {
+          "type": "shippingtime",
+          "settings": {
+            "shipping_button": "Delivery information",
+            "page_shipping": "delivery-service"
+          }
+        },
+        "salepoint_WxRA3W": {
+          "type": "salepoint",
+          "settings": {
+            "icon": "checkmark",
+            "free_word": "Estimated Ship \n<style>b, strong {\n    font-weight: bolder;\n    margin-left: 5px;\n}</style>\n<!-- HTML Element -->\n<span id=\"asFutereDate\">Loading...</span>\n\n<!-- JavaScript/jQuery Code -->\n<script src=\"https://code.jquery.com/jquery-3.6.0.min.js\"></script>\n<script>\n$(document).ready(function(){\n    let futureDate = new Date();\n    \n    // Aaj ki date mein 10 din jod diye\n    futureDate.setDate(futureDate.getDate() + 10);\n\n    // Date ko clean format mein convert kiya (Jaise: July 15)\n    let formattedDate = futureDate.toLocaleDateString('en-US', { \n        month: 'long', \n        day: 'numeric' \n    });\n\n    // Screen par show kar diya\n    $('#asFutereDate').html(` <b>   ${formattedDate} </b>`);\n});\n</script>"
+          }
+        },
+        "8d4704f6-d81d-4390-9ec5-af58698bef51": {
+          "type": "salepoint",
+          "settings": {
+            "icon": "globe",
+            "free_word": "Worldwide Shipping"
+          }
+        },
+        "b7034bf2-48fd-492f-a089-3169873730db": {
+          "type": "salepoint",
+          "settings": {
+            "icon": "package",
+            "free_word": "30 Day Return or Exchange"
+          }
+        },
+        "13c388e5-8dd3-4462-9284-ec3f2c9aabc6": {
+          "type": "salepoint",
+          "settings": {
+            "icon": "truck",
+            "free_word": "Free Shipping On all orders"
+          }
+        },
+        "shipping_time_date_TkycDC": {
+          "type": "shipping_time_date",
+          "disabled": true,
+          "settings": {
+            "icon": "icon-calendar",
+            "title": "<!-- HTML Element -->\n<span id=\"asFutereDate\">Loading...</span>\n\n<!-- JavaScript/jQuery Code -->\n<script src=\"https://code.jquery.com/jquery-3.6.0.min.js\"></script>\n<script>\n$(document).ready(function(){\n    let futureDate = new Date();\n    \n    // Aaj ki date mein 10 din jod diye\n    futureDate.setDate(futureDate.getDate() + 10);\n\n    // Date ko clean format mein convert kiya (Jaise: July 15)\n    let formattedDate = futureDate.toLocaleDateString('en-US', { \n        month: 'long', \n        day: 'numeric' \n    });\n\n    // Screen par show kar diya\n    $('#asFutereDate').html(`Estimated Ship Date: <b>${formattedDate}</b> (If ordered today)`);\n});\n</script>"
+          }
+        },
+        "7120c076-9673-4f15-a579-5efa29fefb6f": {
+          "type": "separator",
+          "disabled": true,
+          "settings": {}
+        },
+        "11f6643a-6bb6-4db9-a512-9c0eefc8c3b8": {
+          "type": "countdown",
+          "settings": {
+            "title_heading": "🔥 Sale ends in !"
+          }
+        },
+        "1be7473b-00b2-4ad9-a7c0-356b86de67a7": {
+          "type": "shipping",
+          "disabled": true,
+          "settings": {}
+        },
+        "883720d7-3346-4495-85a0-add8b3d7a51f": {
+          "type": "trust-badge",
+          "disabled": true,
+          "settings": {
+            "trust-heading": "Guarantee safe checkout",
+            "width_image": 66
+          }
+        },
+        "2d534ed0-517d-48ca-8370-8659965f32c4": {
+          "type": "share",
+          "disabled": true,
+          "settings": {}
+        },
+        "a405ef88-bdbe-486d-9fb3-6c91aa4e1509": {
+          "type": "tabfix",
+          "disabled": true,
+          "settings": {
+            "enable_tabvertical": false,
+            "gtab_des": "Description",
+            "gtab_review_enable": true,
+            "gtab_review": "Review",
+            "stab_title1": "Tab 1",
+            "stab_content1": "<p>111</p>",
+            "stab_title2": "",
+            "stab_content2": "",
+            "stab_title3": "",
+            "stab_content3": "",
+            "stab_title4": "",
+            "stab_content4": ""
+          }
+        },
+        "51f9d856-95f4-4741-bf4d-afe15438ff29": {
+          "type": "related-product",
+          "disabled": true,
+          "settings": {
+            "title_heading": "Related products",
+            "size_text": "h6",
+            "product_limit": 3
+          }
+        }
+      },
+      "block_order": [
+        "10baeeb8-3d3b-4115-8375-8a90ab8f58e9",
+        "989bce2f-7961-4267-8e6c-40ff4bb0ed64",
+        "judge_me_reviews_preview_badge_gUiynq",
+        "31b79d7e-a35a-4a94-8cb5-8e518bf8fef6",
+        "c5c11045-e3b5-47e4-80d1-25e86ec844cc",
+        "1affb493-1e14-4893-9876-be8d348ee475",
+        "9cd2d8a0-a8b4-46d7-b3a7-b1609af99285",
+        "2cf20ef7-ba29-4dd5-8c98-df0b96ba3c5b",
+        "ff32ea77-bcea-43d3-8e38-55894c9d938a",
+        "metal_type_meta_X3Qhah",
+        "size_chart_n9CdCe",
+        "8288910a-1ad6-47df-b127-118bc1d2ce24",
+        "ab3c624e-4b26-4bb4-b6bc-f283badc9347",
+        "bf089f50-667c-4417-a84a-9478625741a1",
+        "be13b3d2-2e01-4728-a83f-6488d1b7d4fa",
+        "842b653e-7ccb-4f45-ad7c-8619b58f56ee",
+        "73a647c7-afc5-4d87-aaea-1438dd5ecb92",
+        "1431e891-e819-4fa1-8416-0cb3956f0e39",
+        "0a71f30d-dba2-4bca-a64d-c3cc2ed17e7d",
+        "tabcustom_YDCjkQ",
+        "2830007b-b9f5-4f33-86cf-680e0a91ca8d",
+        "83a6f5b6-88e4-4eb3-9899-a085ea9c58bd",
+        "salepoint_WxRA3W",
+        "8d4704f6-d81d-4390-9ec5-af58698bef51",
+        "b7034bf2-48fd-492f-a089-3169873730db",
+        "13c388e5-8dd3-4462-9284-ec3f2c9aabc6",
+        "shipping_time_date_TkycDC",
+        "7120c076-9673-4f15-a579-5efa29fefb6f",
+        "11f6643a-6bb6-4db9-a512-9c0eefc8c3b8",
+        "1be7473b-00b2-4ad9-a7c0-356b86de67a7",
+        "883720d7-3346-4495-85a0-add8b3d7a51f",
+        "2d534ed0-517d-48ca-8370-8659965f32c4",
+        "a405ef88-bdbe-486d-9fb3-6c91aa4e1509",
+        "51f9d856-95f4-4741-bf4d-afe15438ff29"
+      ],
+      "custom_css": [
+        ".product-form__cart-submit {font-size: 18px !important;}",
+        ".asIconCart svg,.icon,[class^=\"icon-\"] {width: 26px !important; height: 28px !important; font-size: 0px; fill: rgb(255 255 255 / 0%); margin-right: 10px;}",
+        ".product-form__item--quantity {display: none;}",
+        ".product-form__quantity-submit .product-form__item--submit {margin-left: unset !important;}",
+        ".portrait {border: 1px solid #dddddd66;}",
+        "@media (max-width: 749px) {.photos__item--thumbs {display: none; } .portrait {border: unset; }}",
+        ".product-single__title {font-size: 28px;}"
+      ],
+      "settings": {
+        "setwidth": "container-fluid",
+        "media_style": "media-grid",
+        "media_size": "large",
+        "image_size": "portrait",
+        "enable_video_looping": true,
+        "stock_enable": false,
+        "sizeguide_enable": true,
+        "sizeguide_title": "Size Guide",
+        "sizeguide_page": "size-guide",
+        "crosssell_title": "Cross selling",
+        "upsell_accept": "ADD TO BAG",
+        "upsell_decline": "No, thanks",
+        "upsell_time": 3,
+        "enable": true,
+        "mix_1": "#262626",
+        "mix_2": "#ffffff",
+        "text_cl": "#ffffff",
+        "cart_bg": "#ffffff",
+        "cart_cl": "#000000",
+        "cart_cl_hover": "#ffffff"
+      }
+    },
+    "product-requently": {
+      "type": "product-bundle",
+      "settings": {
+        "animation": "fade-up",
+        "bgsection": "#ffffff",
+        "bundle_title": "Frequently Bought Together",
+        "size_text": "h4",
+        "limit_bundle": 3,
+        "enable_border": true,
+        "btn_add": "Add selected items",
+        "paddingsection": "40px 0px 40px 0px",
+        "paddingmobile": "40px 0px 40px 0px",
+        "marginsection": "0px 0px 0px 0px",
+        "marginmobile": "0px 0px 0px 0px"
+      }
+    },
+    "product-content": {
+      "type": "product-content",
+      "blocks": {
+        "6889c9ba-caef-4edd-9757-6711505cb095": {
+          "type": "description",
+          "settings": {
+            "title_tab": "Description"
+          }
+        },
+        "b69a53cf-5bc1-4b18-add3-92af436f966c": {
+          "type": "content",
+          "settings": {
+            "title_tab": "Material",
+            "answer_content": "<p><strong>14k and 18k Solid Gold</strong></p><p>We recommend 14k or 18k solid recycled gold if you're looking for your jewelry to last generations to come. Solid gold is guaranteed to never tarnish, so you never have to take it off (bonus: you can wear it in water). It's 100% worry free. In addition to our quality standards, all our manufacturers certify where their gold comes from so we can proudly stand behind our ethical practices.</p>",
+            "page": "material"
+          }
+        },
+        "450a0011-a13e-4bad-9fbb-454bc0a862b4": {
+          "type": "content",
+          "settings": {
+            "title_tab": "More information",
+            "answer_content": "<p>The Icons speak to your individuality and celebrate the art of personalization. Featuring distinctive drop shaped natural gemstones like labradorite and aventurine as well as hand-set pavé, these pieces are the perfect blend of design and craftsmanship. At the core of the collection lies the Drop pendants, a canvas for creativity to stack on hoops or necklaces. Embrace an ever-changing collection and unlock a new jewelry language.</p>",
+            "page": ""
+          }
+        },
+        "147e9960-c5fe-44f4-8469-9583a9752a0a": {
+          "type": "review",
+          "disabled": true,
+          "settings": {
+            "title_tab": "Reviews"
+          }
+        },
+        "2e69c5c0-ab83-4cda-9c38-1aaab6fdf1cc": {
+          "type": "related-product",
+          "settings": {
+            "title_heading": "Buy with",
+            "size_text": "h6",
+            "product_limit": 3
+          }
+        }
+      },
+      "block_order": [
+        "6889c9ba-caef-4edd-9757-6711505cb095",
+        "b69a53cf-5bc1-4b18-add3-92af436f966c",
+        "450a0011-a13e-4bad-9fbb-454bc0a862b4",
+        "147e9960-c5fe-44f4-8469-9583a9752a0a",
+        "2e69c5c0-ab83-4cda-9c38-1aaab6fdf1cc"
+      ],
+      "disabled": true,
+      "settings": {
+        "animation": "fade-up",
+        "setwidth": "container",
+        "tab_size": "large",
+        "enable_left": true,
+        "paddingsection": "48px 0px 20px 0px",
+        "paddingmobile": "32px 0px 32px 0px",
+        "marginsection": "0px 0px 0px 0px",
+        "marginmobile": "0px 0px 0px 0px"
+      }
+    },
+    "70b7f2d2-4c12-4305-88bd-da89e2d18d5b": {
+      "type": "quotes-special",
+      "blocks": {
+        "template--14684877652053__70b7f2d2-4c12-4305-88bd-da89e2d18d5b-1665853262e19e6bf8-0": {
+          "type": "quote",
+          "settings": {
+            "title": "Wonderful !",
+            "quote": "<h4>“Absolutely loved it. The fit, the quality and the color. This is a slim fit jean like none other and the only one I will buy.”</h4>",
+            "rate": 5,
+            "author": "— Susan P.",
+            "info": "",
+            "product_item": "",
+            "product_style": "light"
+          }
+        },
+        "template--14684877652053__70b7f2d2-4c12-4305-88bd-da89e2d18d5b-1665853262e19e6bf8-1": {
+          "type": "quote",
+          "settings": {
+            "title": "perfect !",
+            "quote": "<h4>“ The most comfortable shoes ever!! I have them in 3 colors. And I am not done. \"</h4>",
+            "rate": 5,
+            "author": "—  Jaycie Glove",
+            "info": "",
+            "product_item": "",
+            "product_style": "light"
+          }
+        },
+        "template--14684877652053__70b7f2d2-4c12-4305-88bd-da89e2d18d5b-1665853262e19e6bf8-2": {
+          "type": "quote",
+          "settings": {
+            "title": "Awesome",
+            "quote": "<h4>\" I love Lola! They're one of my favorite brands. Customer service is excellent. I have only returned items once and it was so easy. \" </h4>",
+            "rate": 5,
+            "author": "—  Kai Felix",
+            "info": "",
+            "product_item": "",
+            "product_style": "light"
+          }
+        }
+      },
+      "block_order": [
+        "template--14684877652053__70b7f2d2-4c12-4305-88bd-da89e2d18d5b-1665853262e19e6bf8-0",
+        "template--14684877652053__70b7f2d2-4c12-4305-88bd-da89e2d18d5b-1665853262e19e6bf8-1",
+        "template--14684877652053__70b7f2d2-4c12-4305-88bd-da89e2d18d5b-1665853262e19e6bf8-2"
+      ],
+      "disabled": true,
+      "settings": {
+        "animation": "fade-up",
+        "setwidth": "container",
+        "bgsection": "#f7f7f7",
+        "title_top": "",
+        "title": "",
+        "des": "",
+        "align-heading": "center",
+        "color_rate": "#f1f1f1",
+        "color_rated": "#000000",
+        "image_size": "square",
+        "size_text": "p",
+        "arrows": true,
+        "draggable": true,
+        "dots": false,
+        "infinite": true,
+        "paddingsection": "100px 0px 100px 0px",
+        "paddingmobile": "40px 0px 40px 0px",
+        "marginsection": "0px 0px 0px 0px",
+        "marginmobile": "0px 0px 0px 0px"
+      }
+    },
+    "bcb1cba3-80fc-49a2-a033-40cf0618e9c8": {
+      "type": "faq-accordion",
+      "blocks": {
+        "template--14684877652053__bcb1cba3-80fc-49a2-a033-40cf0618e9c8-16659371170e440ef7-0": {
+          "type": "faq",
+          "settings": {
+            "faq_title": "Is the shipping free?",
+            "faq_des": "<p>Yes. Worldwide shipping is already included in the price. We use DHL express with 3 days delivery time.</p>"
+          }
+        },
+        "template--14684877652053__bcb1cba3-80fc-49a2-a033-40cf0618e9c8-16659371170e440ef7-1": {
+          "type": "faq",
+          "settings": {
+            "faq_title": "When will I receive my item?",
+            "faq_des": "<p>When we have received your order, you will automatically receive an e-mail confirming your order. Orders made before 2 PM (CET) will be picked, packed and shipped the same day. Delivery time is usually 2-4 working days with DHL Express.</p>"
+          }
+        },
+        "template--14684877652053__bcb1cba3-80fc-49a2-a033-40cf0618e9c8-16659371170e440ef7-2": {
+          "type": "faq",
+          "settings": {
+            "faq_title": "Can I change or return my item?",
+            "faq_des": "<p>If you want to change a product into another model, strap color etc., please contact us so we are able to reserve the new item in our stock immediately. You are always entitled to an exchange or refund within 30 days after you have received your package, as long as the item has not been used.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "template--14684877652053__bcb1cba3-80fc-49a2-a033-40cf0618e9c8-16659371170e440ef7-0",
+        "template--14684877652053__bcb1cba3-80fc-49a2-a033-40cf0618e9c8-16659371170e440ef7-1",
+        "template--14684877652053__bcb1cba3-80fc-49a2-a033-40cf0618e9c8-16659371170e440ef7-2"
+      ],
+      "disabled": true,
+      "settings": {
+        "animation": "",
+        "setwidth": "container",
+        "bgsection": "#ffffff",
+        "e_size": "auto",
+        "e_repeat": "no-repeat",
+        "e_pos": "center center",
+        "title_top": "",
+        "title": "FAQs",
+        "des": "Have a question ? We are here to help.",
+        "align-heading": "center",
+        "title_size": "h6",
+        "e_first_open": false,
+        "e_reverse": true,
+        "e_small": true,
+        "left_html": "",
+        "e_right": false,
+        "paddingsection": "80px 0px 100px 0px",
+        "paddingmobile": "60px 0px 60px 0px",
+        "marginsection": "0px 0px 0px 0px",
+        "marginmobile": "0px 0px 0px 0px"
+      }
+    },
+    "16956665928504d885": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_M4wPdg": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": true,
+            "empty_state": "other_products_reviews"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_M4wPdg"
+      ],
+      "settings": {
+        "animation": "",
+        "setwidth": "container",
+        "paddingsection": "40px 0px 20px 0px",
+        "paddingmobile": "40px 0px 40px 0px",
+        "marginsection": "0px 0px 0px 0px",
+        "marginmobile": "0px 0px 0px 0px",
+        "bgsection": "#f8f8f8"
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "custom_css": [
+        ".productlist-item {width: 370px; margin-right: 5px !important;}",
+        ".grid__item {padding-right: 0px !important; margin-right: 5px !important;}",
+        "@media screen and (max-width: 768px) {.section-template--26955514511679__product-grid-padding {padding-top: 10px !important; padding-bottom: 36px; } .product-card--style1.info-false .product-card__info {padding: 5px 10px 0px !important; }}"
+      ],
+      "settings": {
+        "animation": "",
+        "setwidth": "container-fluid",
+        "heading": "YOU MAY ALSO LIKE",
+        "heading_size": "h3",
+        "heading_align": "left",
+        "products_to_show": 10,
+        "spaceBetween": 30,
+        "perviewDesktop": 4,
+        "nowrap": true,
+        "arrows": false,
+        "scrollbar": true,
+        "enable_same_height": false,
+        "padding_top": 40,
+        "padding_bottom": 32
+      }
+    },
+    "product-recent": {
+      "type": "recently-viewed",
+      "custom_css": [
+        ".productlist-item {width: 370px; margin-right: 5px !important;}",
+        ".grid__item {padding-right: 0px !important; margin-right: 5px !important;}",
+        "@media screen and (max-width: 768px) {.section-template--26955514511679__product-grid-padding {padding-top: 10px !important; padding-bottom: 36px; } .product-card--style1.info-false .product-card__info {padding: 5px 10px 0px !important; }}"
+      ],
+      "settings": {
+        "enable": true,
+        "animation": "fade-up",
+        "setwidth": "container-fluid",
+        "title": "RECENTLY VIEWED",
+        "des": "",
+        "align-heading": "left",
+        "limit": 5,
+        "paddingsection": "0px 0px 60px 0px",
+        "paddingmobile": "40px 0px 40px 0px",
+        "marginsection": "0px 0px 0px 0px",
+        "marginmobile": "0px 0px 0px 0px"
+      }
+    },
+    "recently_viewed_swiper_FdrBJL": {
+      "type": "recently-viewed-swiper",
+      "disabled": true,
+      "name": "Recently Viewed (Swiper)",
+      "settings": {
+        "animation": "",
+        "setwidth": "container",
+        "e_size": "auto",
+        "e_repeat": "no-repeat",
+        "e_position": "center center",
+        "bgsection": "#ffffff",
+        "title_color": "rgba(0,0,0,0)",
+        "title_top": "",
+        "title": "RECENTLY VIEWED",
+        "des": "",
+        "align-heading": "center",
+        "limit": 10,
+        "perviewDesktop": 4,
+        "spaceBetween": 30,
+        "nowrap": true,
+        "arrows": true,
+        "scrollbar": true,
+        "enable_same_height": false,
+        "buttonall": "",
+        "buttonall_link": "",
+        "style_btn": "btn-theme",
+        "enable_first_banner": false,
+        "width_banner": 30,
+        "subtitle_banner": "Sub Title",
+        "title_banner": "Title Banner",
+        "size_text": "h2",
+        "des_banner": "Protection from the",
+        "pos_banner": "mid-center",
+        "button_banner": "discover now",
+        "link_banner": "",
+        "style_btn_banner": "btn-underline btn-underline-white",
+        "text_banner_color": "#ffffff",
+        "overlay_banner": "#000000",
+        "opacity_banner": 0.2,
+        "paddingsection": "0px 0px 0px 0px",
+        "paddingmobile": "40px 0px 40px 0px",
+        "marginsection": "0px 0px 0px 0px",
+        "marginmobile": "0px 0px 0px 0px"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "product-requently",
+    "product-content",
+    "70b7f2d2-4c12-4305-88bd-da89e2d18d5b",
+    "bcb1cba3-80fc-49a2-a033-40cf0618e9c8",
+    "16956665928504d885",
+    "product-recommendations",
+    "product-recent",
+    "recently_viewed_swiper_FdrBJL"
+  ]
+}

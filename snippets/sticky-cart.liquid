@@ -1,0 +1,111 @@
+{%- if section.settings.enable -%}
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+  <!-- sticky-cart.liquid -->
+  <style>
+    @media (min-width: 769px) {
+      .sticky-cart-wr {
+        display: none !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .template-product {
+        padding-bottom: var(--height-sticky);
+      }
+      .sticky-cart-wr {
+        position: fixed;
+        width: 100%;
+        padding: 12px 16px;
+        bottom: 0;
+        z-index: 997;
+        background: transparent;
+        left: 0;
+        -webkit-transition: all ease .45s;
+        -o-transition: all ease .45s;
+        transition: all ease .45s;
+        -webkit-transform: translateY(100%);
+        -ms-transform: translateY(100%);
+        transform: translateY(100%);
+      }
+      .sticky-cart-wr.active {
+        -webkit-transform: translateY(0);
+        -ms-transform: translateY(0);
+        transform: translateY(0);
+      }
+      .sticky-cart-wr.disable {
+        -webkit-transform: translateY(100%) !important;
+        -ms-transform: translateY(100%) !important;
+        transform: translateY(100%) !important;
+      }
+      #js-sticky-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        padding: 16px 24px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        border: none;
+        cursor: pointer;
+        border-radius: var(--g-font-radius-btn, 4px);
+        background: var(--g-main, #1a3c34);
+        color: #ffffff;
+        transition: background 0.3s ease, opacity 0.3s ease;
+      }
+      #js-sticky-btn:hover {
+        opacity: 0.9;
+      }
+      #js-sticky-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      #js-sticky-btn .sticky-btn-icon {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      #js-sticky-btn .sticky-btn-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+      #js-sticky-btn .sticky-btn-icon svg path {
+        stroke: #ffffff;
+      }
+      .sticky-cart-wr .product-card__loading {
+        display: none;
+      }
+    }
+  </style>
+
+  <div id="js-anchor-sticky-cart"></div>
+  <div class="sticky-cart-wr shadow {% if product.has_only_default_variant %} sticky-unvariant {% endif %}">
+    <div id="js-sticky-prd">
+      <button id="js-sticky-btn"
+              {% unless current_variant.available %}disabled="disabled"{% endunless %}
+              onclick="triggerCart(this)"
+              data-buttonid="AddToCart-{{ section.id }}">
+        <span class="sticky-btn-icon">{%- render 'as-icon-cart' -%}</span>
+        <span class="sticky-btn-text">
+          {%- unless current_variant.available -%}
+            {{ 'products.product.sold_out' | t }}
+          {%- else -%}
+            {{ 'products.product.add_to_cart' | t }}
+          {%- endunless -%}
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    var sitckyHeight = document.querySelector('.sticky-cart-wr');
+    var rootElement = document.querySelector(':root');
+    rootElement.style.setProperty("--height-sticky", sitckyHeight.offsetHeight + "px");
+
+    triggerCart = function (e){
+      var elementButton = e.getAttribute('data-buttonid');
+      document.getElementById(elementButton).click();
+    }
+  </script>
+{%- endif -%}
