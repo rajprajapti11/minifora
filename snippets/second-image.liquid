@@ -1,12 +1,19 @@
 {%- if settings.second_image -%}
-{%- if product.images.size > 1 -%}
-{%- assign image = nil -%}
-{%- for img in product.images offset: 2 limit: 1 -%}
-  {%- assign image = img -%}
-{%- endfor -%}
-{%- if image == nil or image == blank -%}
-  {%- assign image = product.images[1] -%}
-{%- endif -%}
+{% if product.images.size > 1 %} 
+{%- assign image = product.images.last -%}
+{% comment %} 
+    {%- assign img_url = image | image_url: width: 1 | replace: 'width=1', 'width={width}' -%}
+    <img class="lazyload transition second-image" 
+    data-src="{{ img_url }}"
+    src="{{ image | image_url: width: 1, height: 1 }}"
+    data-widths="[180, 360, 540, 720, 900]"
+    data-aspectratio="{{ image.aspect_ratio }}"
+    data-sizes="auto"
+    alt="{{ image.alt | escape }}"  
+    loading="lazy"
+    width="{{ image.width }}"
+    height="{{ image.height }}"/>
+{% endcomment %}
      <img
      srcset="
        {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
@@ -27,5 +34,5 @@
      width="{{ image.width }}"
      height="{{ image.height }}"
    >
-{%- endif -%}
+    {%- endif -%}
 {%- endif -%}

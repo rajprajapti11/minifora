@@ -17,16 +17,16 @@
         "a00daf6f-fb1c-4351-80dc-24e405bf630e": {
           "type": "Item",
           "settings": {
-            "code": "1 Ct. tw.  diamond studs starting at $490",
-            "button_text": "Shop now",
+            "code": "15 Days Free Returns",
+            "button_text": "",
             "button_link": "shopify://collections"
           }
         },
         "afb084a9-2a31-4207-9d23-694c0f6b1281": {
           "type": "Item",
           "settings": {
-            "code": "Our new summer-inspired",
-            "button_text": "Shop Now",
+            "code": "Summer Shine Sale – 20% Off All Jewelry",
+            "button_text": "",
             "button_link": "shopify://collections/best-seller"
           }
         }
@@ -35,7 +35,6 @@
         "a00daf6f-fb1c-4351-80dc-24e405bf630e",
         "afb084a9-2a31-4207-9d23-694c0f6b1281"
       ],
-      "disabled": true,
       "custom_css": [
         ".announcement-item__in {text-transform: uppercase;}"
       ],
@@ -48,18 +47,19 @@
         "size_icon": 24,
         "speed": 20,
         "scroll_type": "from-right",
-        "background": "#f4d574",
+        "background": "#153D2E",
         "gradient_bg": "",
-        "text": "#252525"
+        "text": "#FFFFFF"
       }
     },
     "announcement-bar": {
       "type": "announcement-bar",
+      "disabled": true,
       "settings": {
         "enable": true,
         "animation": "",
         "setwidth": "container-fluid",
-        "background": "#153D2E",
+        "background": "#153d2e",
         "gradient_bg": "",
         "text_color": "#ffffff",
         "font_size_topbar": 14,
